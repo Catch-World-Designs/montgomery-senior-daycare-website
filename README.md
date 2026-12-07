@@ -8,7 +8,7 @@ npm run dev     # local dev
 npm run build   # outputs dist/
 ```
 
-Served by GitHub Pages from the `gh-pages` branch (the built `dist/` output). To redeploy: `npm run build`, then publish `dist/` to `gh-pages`.
+Every push to `main` is built and published to the `gh-pages` branch by `.github/workflows/deploy.yml`; GitHub Pages serves that branch.
 
 ## Before going live for real (client to-dos)
 - `src/config.ts`: set `FORM_ENDPOINT` (forms cannot send until this is set), `email`, and `PRINTABLE_FORM_URL`.
