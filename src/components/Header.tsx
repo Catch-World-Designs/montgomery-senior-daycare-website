@@ -4,12 +4,14 @@ import { CallButton } from "@/components/Contact";
 import { Link, useRoute } from "@/lib/router";
 import { BUSINESS } from "@/config";
 
-export const NAV = [
+export const NAV: { to: string; label: string; href?: string }[] = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About Us" },
   { to: "/services", label: "Services & Pricing" },
   { to: "/register", label: "Register" },
   { to: "/contact", label: "Contact" },
+  // Second homepage: a separate static page built from /home2 (see README).
+  { to: "/home2", label: "Home 2", href: "./home2/" },
 ];
 
 export function AnnouncementBar() {
@@ -72,18 +74,21 @@ export function Header() {
         <ul className="wrap flex flex-col gap-2 py-3 md:flex-row md:flex-wrap md:justify-center md:gap-3">
           {NAV.map((item) => {
             const current = item.to === path;
+            const cls = `flex min-h-14 items-center rounded-xl px-5 text-xl font-bold no-underline md:justify-center ${
+              current ? "border-b-4 border-accent bg-white text-brand shadow-sm" : "border-b-4 border-transparent text-ink hover:bg-white"
+            }`;
             return (
               <li key={item.to}>
-                <Link
-                  to={item.to}
-                  aria-current={current ? "page" : undefined}
-                  className={`flex min-h-14 items-center rounded-xl px-5 text-xl font-bold no-underline md:justify-center ${
-                    current ? "border-b-4 border-accent bg-white text-brand shadow-sm" : "border-b-4 border-transparent text-ink hover:bg-white"
-                  }`}
-                >
-                  {item.label}
-                  {current && <span className="sr-only"> (current page)</span>}
-                </Link>
+                {item.href ? (
+                  <a href={item.href} className={cls}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link to={item.to} aria-current={current ? "page" : undefined} className={cls}>
+                    {item.label}
+                    {current && <span className="sr-only"> (current page)</span>}
+                  </Link>
+                )}
               </li>
             );
           })}

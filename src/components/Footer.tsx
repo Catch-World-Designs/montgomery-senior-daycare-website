@@ -55,9 +55,15 @@ export function Footer() {
           <ul className="mt-3">
             {NAV.map((n) => (
               <li key={n.to}>
-                <Link to={n.to} className="inline-flex min-h-12 items-center text-lg">
-                  {n.label}
-                </Link>
+                {n.href ? (
+                  <a href={n.href} className="inline-flex min-h-12 items-center text-lg">
+                    {n.label}
+                  </a>
+                ) : (
+                  <Link to={n.to} className="inline-flex min-h-12 items-center text-lg">
+                    {n.label}
+                  </Link>
+                )}
               </li>
             ))}
             <li>

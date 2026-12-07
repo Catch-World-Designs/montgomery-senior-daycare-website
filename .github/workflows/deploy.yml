@@ -20,6 +20,14 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run build
+      - name: Build Home 2 (second homepage) into dist/home2
+        working-directory: home2
+        env:
+          VITE_INTEREST_FORM_ENDPOINT: ${{ vars.VITE_INTEREST_FORM_ENDPOINT }}
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npx vite build --outDir ../dist/home2 --emptyOutDir
       - name: Publish dist to gh-pages
         run: |
           cd dist
